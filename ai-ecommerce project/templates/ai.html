@@ -1,0 +1,42 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<h1>AI Assistant 🤖</h1>
+
+<div class="chat-container">
+
+    <div class="chat-box">
+
+        {% if chat|length == 0 %}
+            <div class="empty-chat">
+                <div class="bot-icon">🤖</div>
+                <p class="welcome-text">
+                    Hey 👋 Looks like you're exploring! <br>
+                    Let me help you find something perfect 💡
+                </p>
+            </div>
+        {% else %}
+            {% for msg in chat %}
+                {% if msg.type == "user" %}
+                    <div class="user-msg">
+                        👤 {{ msg.text }}
+                    </div>
+                {% else %}
+                    <div class="bot-msg">
+                        🤖 {{ msg.text }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+    </div>
+
+    <form method="POST" class="chat-input">
+        <input type="number" name="budget" placeholder="Budget" required>
+        <input type="text" name="category" placeholder="Category">
+        <input type="text" name="occasion" placeholder="Occasion">
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
+<a href="/">⬅ Back to Home</a>
